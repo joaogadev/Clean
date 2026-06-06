@@ -2,6 +2,7 @@ public class Clenn {
     Process process;
 
     public String cleanTrash(String os) {
+        os.toLowerCase();
         try {
             if (os.contains("win")) {
                 process = new ProcessBuilder("PowerShell", "-command", "Clear-RecycleBin -Force")
@@ -17,8 +18,10 @@ public class Clenn {
                         .inheritIO()
                         .start();
             }
+            process.waitFor();
         } catch (Exception e) {
             System.err.println("Erro ao limpar lixeira: " + e.getMessage());
+            return "Erro ao tentar limpar em: " + System.getProperty("os.name");
         }
          return "Limpo em: " + System.getProperty("os.name");
     }
