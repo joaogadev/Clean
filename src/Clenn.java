@@ -2,13 +2,14 @@ public class Clenn {
     Process process;
 
     public String cleanTrash(String os) {
-        os.toLowerCase();
+        String osLower = os.toLowerCase();
         try {
-            if (os.contains("win")) {
-                process = new ProcessBuilder("PowerShell", "-command", "Clear-RecycleBin -Force")
+            if (osLower.contains("win")) {
+                //Temta limpar, se ja estiver vazia ou se der um erro meh, ele caga e continua
+                process = new ProcessBuilder("PowerShell", "-command", "Clear-RecycleBin -Force -ErrorAction SilentlyContinue\"")
                         .inheritIO() //Inicia um novo processo usando os atributos desse construtor de processos.
                         .start();
-            } else if (os.contains("mac")) {
+            } else if (osLower.contains("mac")) {
                 process = new ProcessBuilder("bash", "-c", "rm -rf ~/.Trash/*")
                         .inheritIO()
                         .start();
