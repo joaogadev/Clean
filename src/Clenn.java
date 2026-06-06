@@ -6,7 +6,7 @@ public class Clenn {
         try {
             if (osLower.contains("win")) {
                 //Temta limpar, se ja estiver vazia ou se der um erro meh, ele caga e continua
-                process = new ProcessBuilder("PowerShell", "-command", "Clear-RecycleBin -Force -ErrorAction SilentlyContinue\"")
+                process = new ProcessBuilder("PowerShell.exe", "-command", "Clear-RecycleBin", "-Force", "-ErrorAction", "SilentlyContinue")
                         .inheritIO() //Inicia um novo processo usando os atributos desse construtor de processos.
                         .start();
             } else if (osLower.contains("mac")) {
