@@ -1,4 +1,4 @@
-public class Clenn {
+public class CleanTrash {
     Process process;
 
     public String cleanTrash(String os) {
